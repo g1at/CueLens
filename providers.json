@@ -1,0 +1,6 @@
+[
+  {"id":"reference","name":"本机接口自检 · 旧版回归","protocol":"local","model":"guanwei-v3"},
+  {"id":"openai","name":"OpenAI · 实验读数复核","protocol":"responses","url":"https://api.openai.com/v1/responses","model":"gpt-5.4-mini","keyEnv":"OPENAI_API_KEY"},
+  {"id":"compatible","name":"兼容 Chat Completions","protocol":"chat","url":"http://127.0.0.1:11434/v1/chat/completions","model":"qwen3:8b"},
+  {"id":"custom","name":"自定义分类器 · JSON","protocol":"features","url":"http://127.0.0.1:8000/predict","model":"my-model"}
+]

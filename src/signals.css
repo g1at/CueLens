@@ -1,0 +1,33 @@
+#tutorial{position:absolute;bottom:14px;left:16px;pointer-events:none;background:#0d141bc2;color:#e7edf4;font-size:11px;height:27px}
+.signalBar{padding:0 18px;min-height:46px;display:flex;align-items:center;gap:14px;background:linear-gradient(100deg,#18232c,#171d23);border-bottom:1px solid #2b343d}
+.signalBar button{font-size:12px}
+.signalBar button:disabled{opacity:1;border-color:transparent;padding:0;cursor:default;background:transparent;color:var(--muted)}
+.signalBar button.listen{background:#1d4238;border-color:#387768;color:var(--mint)}
+.signalBar #wave{flex:1;width:0;height:34px}
+#soundDesc{color:var(--muted);font-size:12px}
+#pitchLabel,#volumeLabel{font:13px var(--mono);white-space:nowrap}
+#pitchLabel{color:#ffbf82}#volumeLabel{color:#b1c5d8}
+#analysis{padding-bottom:12px}.hero{height:clamp(106px,8.5vw,148px);min-height:108px}
+#state{font-size:clamp(17px,1.45vw,23px)}
+#state strong{font:600 clamp(23px,2vw,32px) var(--mono);margin-left:12px}
+#detail{max-width:100%;white-space:nowrap;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+#barMeter{margin-top:10px;border-radius:2px;background:#35504d;width:86%;height:5px;position:relative;overflow:hidden}
+#barMeter span{display:block;height:100%;background:#6be2be;transition:width .12s}
+#barMeter:after{position:absolute;inset:0;content:'';background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#1b2f2e calc(5% - 2px) 5%)}
+.interpret,.coverage{display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:5px;color:#9faebc}
+.interpret{padding:6px 0;border-bottom:1px solid var(--line)}
+.interpret strong{color:#d5dfe9;font-weight:500}
+@media(max-width:600px){#inside .dialogActions{gap:5px;flex-wrap:wrap}#inside .dialogActions button{font-size:12px;padding:0 9px}}
+@media(max-width:362px){.top .icon{width:30px}.top{gap:5px}}
+.coverage{font-size:11px;padding-top:7px;border-top:1px solid var(--line)}
+#measures{margin:0}
+button.metric{background:transparent;border:0;border-radius:0;padding:0 2px;width:100%;height:auto;text-align:left;grid-template-columns:34px minmax(94px,1.34fr) minmax(25px,1fr) 46px 19px}
+button.metric:hover:not(:disabled){background:#20272e;border-color:var(--line)}
+button.metric small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.metric[data-key=gaze]{--c:#c9a6ff}.metric[data-key=bodyMove]{--c:#89b6ff}.metric[data-key=pitchHz]{--c:#ffb577}
+.metric em{font:12px var(--mono)}
+#legend{gap:13px}
+@media(max-width:1170px){button.metric{grid-template-columns:31px minmax(91px,1.35fr) minmax(22px,.8fr) 38px 16px;gap:4px}#analysis{padding-bottom:10px}.hero{min-height:105px}.metric strong{font-size:19px}.signalBar{padding:0 11px;gap:9px}#detail{font-size:11px}.summary{width:67%}#legend{gap:8px;font-size:11px}}
+@media(max-width:940px){.coverage{font-size:10px}.signalBar{gap:7px}#pitchLabel,#volumeLabel{font-size:11px}#quality{max-width:55%;text-align:right}#analysis .panelTitle{min-height:44px}.interpret{padding:3px 0}#detail{font-size:11px}#state strong{margin-left:6px}}
+@media(max-width:570px){#soundDesc{display:none}.signalBar{min-height:40px}#legend{font-size:10px;gap:8px}#legend span{gap:3px}#legend b{width:8px}#tutorial{left:10px;bottom:8px;font-size:10px;height:22px}}
+@media(max-width:360px){#volumeLabel{display:none}.signalBar button{font-size:11px}.interpret{font-size:11px}#methods{font-size:11px}}

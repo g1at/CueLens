@@ -1,0 +1,83 @@
+#methods{gap:7px;padding:0 8px;font-size:13px;color:#b0bdc9}
+#probabilityPanel{width:100%;height:clamp(126px,9.8vw,151px);display:flex;position:relative;overflow:hidden;align-items:center;justify-content:space-between;padding:0 16px;text-align:left;border:1px solid #28504a;background:linear-gradient(109deg,#163b34,#17262b);border-radius:11px;color:#b9d8d1}
+#probabilityPanel:hover{border-color:#43786c}
+#probabilityPanel #portrait{position:absolute;right:0;top:0;width:37%;height:100%;opacity:.93;pointer-events:none}
+.forecast{min-width:0;flex:1;z-index:1}
+#predictionLabel{font-size:13px;color:#b0d7ce}
+#probability{font:600 23px/1.32 'Segoe UI','Microsoft YaHei UI',sans-serif;color:#8debd0;display:block;margin:4px 0}
+.predicted #probability{font:600 36px/1.08 var(--mono);letter-spacing:-1.3px}
+#modelDetail,#predictionNote{font-size:12px;line-height:1.5;white-space:normal}
+#modelDetail{max-width:68%;color:#c0d3d0;text-wrap:balance}
+.readScore{display:flex;align-items:baseline;gap:10px}
+#modelWindow{font-size:11px;color:#a9c8c2;white-space:nowrap}
+#predictionNote{color:#adbcca;min-height:31px;display:flex;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+#probBar{width:56%;height:4px;border-radius:5px;background:#335851;overflow:hidden;margin-top:8px}
+#probBar span{height:100%;display:block;background:#82dfc8;transition:width .25s}
+#analysis .hero{display:block;width:100%;height:auto;min-height:0;border:0;background:transparent;border-radius:0;padding:9px 0 10px;border-bottom:1px solid var(--line)}
+#analysis .hero .summary{display:flex;align-items:center;width:100%;justify-content:space-between;padding:0;gap:6px;flex-wrap:wrap}
+#analysis #state{font-size:13px;line-height:1.4;white-space:nowrap}
+#analysis #state strong{font-size:16px;margin-left:7px}#analysis #state small{font-size:11px}
+#analysis #detail{margin:0;font-size:11px;max-width:60%;color:#a4b3be}#analysis #barMeter,#analysis #progress{width:100%;height:3px;margin:0}
+#measures .metric{min-height:48px}
+.modelCard{margin:15px 0 20px;background:#19252b;border:1px solid #303e49;border-radius:11px;padding:14px 16px}
+.guide .modelCard h3{margin:0;font-size:14px;color:#d9ece7}
+.guide .modelCard p{margin:4px 0 10px;font-size:12px}
+.guide .modelCard h4{color:#d4dbdf;margin:14px 0 4px;font-size:13px;font-weight:500}
+.guide .binNote{border-radius:7px;padding:9px 12px;margin:8px 0 10px;background:#213c37;color:#cce5dc;line-height:1.6;font-size:12px}
+.guide .modelCard .calRows{font-variant-numeric:tabular-nums}
+.modelSelect{display:flex;gap:14px;align-items:center;margin-top:10px;color:#adc5d3;font-size:12px;white-space:nowrap}
+.modelSelect select{flex:1;min-width:0;width:100%;height:32px;font-size:12px}
+.modelSelect[hidden],.modelCard[hidden]{display:none}
+.inputBands{display:flex;flex-wrap:wrap;gap:4px;font-size:11px}
+.inputBands span{border-radius:4px;background:#24333a;padding:3px 7px;color:#c5d1d9;white-space:nowrap}
+.inputBands b{font:600 11px var(--mono);color:#8be1ca}
+.scoreGrid,.calRows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;color:#96adbd;font-size:11px}
+.scoreGrid{margin:12px 0}.scoreGrid b{display:block;color:#a3e3d4;font:600 19px/1.5 var(--mono)}
+.calRows{margin:14px 0;text-align:right;color:#bfced9}.calRows b{color:#9fafbb;font-weight:500}.calRows :nth-child(4n+1){text-align:left}
+@media(max-width:1220px){#probabilityPanel{height:120px;padding-left:13px}#predictionNote,#modelDetail{font-size:11px}#modelDetail{max-width:73%}#analysis #detail{max-width:52%}.predicted #probability{font-size:31px}}
+@media(max-width:960px){#predictionNote{font-size:10.5px}#analysis #detail{max-width:47%}#probabilityPanel{height:117px}#analysis #quality{max-width:53%}#measures .metric{min-height:44px}}
+@media(max-width:790px){#probabilityPanel{height:126px}#measures .metric{min-height:50px}#analysis #detail{max-width:55%}#modelDetail,#predictionNote{font-size:12px}}
+@media(max-width:590px){#methods i{display:none}#methods{font-size:12px;padding:0 5px}.scoreGrid b{font-size:14px}.scoreGrid,.calRows{font-size:10px;gap:4px}.modelCard{padding:12px}}
+@media(max-width:374px){#modelDetail,#predictionNote{font-size:10.5px}#analysis #detail{max-width:48%}#methods{padding:0 3px}.top{gap:4px}.top .icon{width:29px}}
+@media(prefers-reduced-motion:reduce){#probBar span{transition:none}}
+@media(max-width:970px){.bar .actions{gap:5px}.bar .actions button{padding:0 8px;gap:4px;font-size:12px}}
+@media(max-width:560px){.bar .actions{flex-wrap:wrap}.bar .actions button{font-size:11.5px;padding:0 4px;flex:auto}.bar .actions button i{display:none}.bar .actions #cameraAV{flex:auto}}
+@media(max-width:374px){.bar .actions button{font-size:11px;padding:0 3px}.bar .actions{gap:3px}}
+#analysis #modelDetail{max-width:68%}
+.compareBox{margin:14px 0 0;padding:10px 12px 6px;background:#131c22;border-radius:9px}
+.compareBox h4{margin-top:0}.compareBox .calRows{grid-template-columns:1.65fr .84fr 1.1fr .8fr;align-items:center}
+.compareBox .chosen,.compareBox .chosen+span,.compareBox .chosen+span+span,.compareBox .chosen+span+span+span{color:var(--mint)}
+.compareBox .compare{font-size:12px}.compareBox p{font-size:11.5px;line-height:1.7}
+#advisorButton{font-size:13px}#advisorButton.on{color:var(--mint);background:#163630}
+.apiSmall{display:none}
+.advisor{margin:0 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px 18px;background:#132126;border:1px solid #294247;border-radius:13px;color:#bfd3dc;font-size:13px;line-height:1.65}
+.advisor[hidden],.advisor [hidden],#serviceOptions[hidden]{display:none}
+.advisor b{color:var(--mint);font-weight:600}#apiReview{flex:1;min-width:min(100%,345px)}
+#sideScores,#apiReview>div:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:3px 16px}
+#sideScores span,#apiStamp{font-variant-numeric:tabular-nums}
+#apiTag,#apiResult,#providerNote,#apiTerms{overflow-wrap:anywhere}
+#apiStop{margin-left:auto;color:#f9ca96}#apiStamp{font-size:11px;color:var(--muted)}
+.advisorSettings select,.advisorSettings input[type=text],#apiModel{display:block;margin:5px 0 8px;width:100%;height:34px;font-size:13px;padding:0 9px;border:1px solid #374752;border-radius:6px;background:#10171d}
+.advisorSettings #apiModel:disabled{color:var(--dim)}.advisorSettings .setting{gap:10px}
+.advisorSettings .optin{display:flex;align-items:flex-start;gap:8px;color:#c1ede2}
+.optin input{flex:none;margin-top:5px;accent-color:var(--mint)}
+.apiGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.advisorSettings #providerNote{color:#8fbbcb;font:12px/1.65 var(--mono)}
+.advisorSettings #apiError{color:#ffbc98}.advisorSettings .dialogActions{flex-wrap:wrap}
+@media(max-width:750px){.apiSmall{display:inline}.apiWide{display:none}#advisorButton{padding:0 6px;font:bold 12px var(--mono)}.advisor{padding:10px 12px;font-size:12px}}
+@media(max-width:480px){.compareBox .compare{font-size:10px}.compareBox{padding:9px 7px}#inside{padding:14px 15px 20px}.advisorSettings .dialogActions{gap:6px}.advisorSettings .dialogActions button{padding:0 8px;font-size:12px}}
+@media(max-width:374px){#advisorButton{padding:0 3px}#methods{font-size:11px}#export{padding:0 6px;margin-left:1px}.compareBox .compare{font-size:9px}}
+#screen.framed #video{opacity:0}
+@media(max-width:480px){.top .brand b{font-size:16px}.top .brand{gap:5px}.top .brand svg{width:24px;height:24px}}
+@media(max-width:380px){.top .brand svg{display:none}.top .brand b{font-size:15px}.top{gap:4px}.top #methods i{display:none}}
+#framing.active,.frameBar button.selected{border-color:#59d2b0;color:#8bffdf;background:#103530e8}
+.framingPane p{font-size:13px;color:#c0cbd5;margin:0 0 12px;line-height:1.7}
+.framePreview{border-radius:8px;background:#0a0e13;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);min-height:80px}
+#frameCanvas{max-width:100%;max-height:min(41dvh,390px);width:auto;height:auto;touch-action:none;cursor:crosshair;display:block;user-select:none}
+#frameCanvas:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.frameBar{margin:12px 0 14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.frameBar output{font:12px var(--mono);margin-left:auto;color:var(--mint)}
+.frameBar #frameMinus,.frameBar #framePlus{font-size:16px;width:30px;padding:0}
+.framingPane .dialogActions{margin-top:16px}
+@media(max-width:480px){.viewBar .actions{gap:4px}.viewBar button.glass{gap:4px}.viewBar #fps{display:none}.framingPane p{font-size:12px}.frameBar output{font-size:11px}.frameBar .small{padding:0 7px}}
+@media(max-width:360px){.viewBar #showlabel{display:none}.viewBar #show{width:28px;padding:0}.viewBar button.glass{gap:3px;padding:0 6px}.framingPane .dialogActions button{font-size:12px;padding:0 8px}}

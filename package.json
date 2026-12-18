@@ -1,0 +1,27 @@
+{
+  "name": "cuelens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local multimodal signal analysis and controlled-statement classification in the browser",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/g1at/CueLens.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node tests/unit.cjs",
+    "test:browser": "node tests/run.cjs",
+    "report": "node tools/compare.cjs && node tools/figures.cjs",
+    "start": "node bridge.cjs --open --prompt"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.32"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; worker-src blob:; connect-src blob:; img-src blob: data:; media-src blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>CueLens · 观微 | 实时多模态分析</title>
+<!--BRIDGE-->
+<!--STYLE-->
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path d="M7 20h5l3-9 5 19 5-22 3.4 12H33" stroke="#11231f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none"/></svg><b>CueLens</b><span>多模态分析仪</span></div>
+  <div class="actions">
+    <span class="private"><i data-i="shield"></i><span id="privacyText">本机离线</span></span>
+    <button class="plain" id="advisorButton" title="配置模型、对照与外部接口" aria-label="模型接口"><span class="apiWide">模型接口</span><span class="apiSmall">AI</span></button>
+    <button class="plain" id="methods" title="数据来源和模型验证"><i data-i="chart"></i><span>模型验证</span></button>
+    <button class="plain icon" id="help" title="使用说明" aria-label="使用说明"><i data-i="help"></i></button>
+    <button class="plain icon" id="settings" title="分析设置" aria-label="分析设置"><i data-i="settings"></i></button>
+    <button id="export" class="soft" disabled><i data-i="download"></i>导出<span class="wide">报告</span></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="bar">
+    <div class="source"><i data-i="film"></i><h1 id="source">示例视频</h1><span id="res"></span></div>
+    <div class="actions">
+      <button id="example" class="plain" hidden><i data-i="demo"></i>示例</button>
+      <button id="share" title="选择要分析的窗口或浏览器标签页"><i data-i="display"></i><span id="shareText">窗口视频</span></button>
+      <button id="import"><i data-i="folder"></i>导入视频</button>
+      <button id="camera"><i data-i="camera"></i><span id="camText">仅摄像头</span></button>
+      <button id="cameraAV" class="primary" title="同时申请摄像头和麦克风权限"><i data-i="mic"></i>摄像头 + 麦克风</button>
+      <input type="file" id="file" accept="video/*,.mkv,.mov,.m4v,.webm,.mp4" hidden>
+    </div>
+  </div>
+  <aside class="advisor" id="advisorStrip" hidden>
+    <div id="sideScores" hidden><b>同一窗口</b><span id="oldReading">旧版 —</span><span id="newReading">新模型 —</span></div>
+    <div id="apiReview" hidden><div><b id="apiTag"></b><span id="apiStamp"></span><button id="apiStop" class="plain small">停用接口</button></div><div id="apiResult" role="status"></div></div>
+  </aside>
+  <div class="workspace">
+    <section id="player" aria-label="视频监视器" class="card player">
+      <div id="screen">
+        <video id="video" muted playsinline preload="auto" disablepictureinpicture></video>
+        <canvas id="sync" hidden aria-hidden="true"></canvas>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <div class="viewBar">
+          <span class="chip"><span id="dot"></span><span id="mode">准备中</span><span id="fps"></span></span>
+          <div class="actions">
+            <button class="glass" id="framing" aria-label="调整视频取景" title="只分析选定区域，保留原视频文件" hidden><i data-i="crop"></i><span id="frameLabel">取景</span></button>
+            <button class="glass" id="show" title="切换跟踪图层"><i data-i="scan"></i><span id="showlabel">轮廓</span></button>
+            <button class="glass icon" id="full" title="全屏 (F)" aria-label="全屏"><i data-i="expand"></i></button>
+          </div>
+        </div>
+        <span id="tutorial" class="chip" hidden>演示 · 合成测试音与画面独立</span>
+        <div id="notice" role="status"><div class="loader"></div><b id="noticeTitle">正在载入离线模型</b><span id="noticeBody">仅在此设备上处理视频</span><button id="retry" hidden>重新载入</button></div>
+        <button id="bigPlay" aria-label="继续播放" hidden><i data-i="play"></i></button>
+        <div class="drop" hidden><i data-i="folder"></i>松开以分析本地视频</div>
+      </div>
+      <div class="signalBar">
+        <button id="audioAction" class="small" title="音频分析"><i data-i="mic"></i><span id="audioLabel">准备音轨</span></button>
+        <canvas id="wave" aria-label="最近六秒的响度包络"></canvas>
+        <span id="pitchLabel">— Hz</span><span id="volumeLabel">— dBFS</span><span id="soundDesc">等待音频</span>
+      </div>
+      <div class="transport" id="transport">
+        <button class="plain icon" id="toggle" title="播放 / 暂停 (空格)" aria-label="播放或暂停" disabled><i data-i="play"></i></button>
+        <span class="time" id="time">00:00</span>
+        <div id="rail">
+          <div id="markers"></div>
+          <input type="range" min="0" max="0" step=".01" value="0" id="seek" aria-label="视频进度" disabled>
+        </div>
+        <span class="time" id="duration">--:--</span>
+        <button class="plain" id="speed" title="切换播放速度">1×</button>
+        <button class="plain icon" id="sound" title="切换声音 (M)" aria-label="切换声音"><i data-i="mute"></i></button>
+        <span id="liveHint" hidden>摄像头画面仅实时处理</span>
+        <button class="plain icon" id="mirror" hidden title="镜像预览" aria-label="镜像预览"><i data-i="mirror"></i></button>
+      </div>
+    </section>
+    <section class="card panel" id="analysis" aria-label="实时多模态分析">
+      <div class="panelTitle"><h2><i data-i="pulse"></i>实时综合分析</h2><button class="plain small" id="calibrate" title="重新采集多模态参考值" disabled><i data-i="refresh"></i>重新校准</button></div>
+      <button id="probabilityPanel" aria-label="查看公开模型说明和验证结果">
+        <div class="forecast"><div id="predictionLabel">公开数据预训练模型</div>
+          <div class="readScore"><strong id="probability">已内置</strong><span id="modelWindow" hidden></span></div>
+          <div id="modelDetail">导入视频或开启摄像头</div>
+          <div id="probBar" hidden><span></span></div>
+        </div>
+        <canvas id="portrait" aria-hidden="true"></canvas>
+      </button>
+      <div id="predictionNote">实验模型无法可靠判断个人是否说谎</div>
+      <div class="hero">
+        <div class="summary">
+          <div id="state">正在准备</div>
+          <div id="detail">仅在此设备上分析</div>
+          <div class="progress" id="progress"><div></div></div>
+          <div id="barMeter" hidden><span></span></div>
+        </div>
+      </div>
+      <div id="measures">
+        <button class="metric" data-key="faceMove" data-view="local" title="眉、眼周、鼻翼、嘴角等局部动作系数相对参考值的最大变化">
+          <i data-i="face"></i><div>面部细微动作<small>等待校准</small></div><canvas></canvas><strong>—</strong><em>分</em>
+        </button>
+        <button class="metric" data-key="gaze" data-view="gaze" title="虹膜相对参考位置的偏移，占眼宽的比例。闭眼与侧脸时停测">
+          <i data-i="eye"></i><div>眼动与眨眼<small>等待校准</small></div><canvas></canvas><strong>—</strong><em>%</em>
+        </button>
+        <button class="metric" data-key="bodyMove" data-view="body" title="头部角度、肩部及可见肘腕变化。选择查看各项曲线">
+          <i data-i="body"></i><div>头肩与手臂<small>等待校准</small></div><canvas></canvas><strong>—</strong><em>分</em>
+        </button>
+        <button class="metric" data-key="pitchHz" data-view="pitch" title="有声段基频估计和相邻时段的音高变化">
+          <i data-i="mic"></i><div>语音与语调<small>等待音轨</small></div><canvas></canvas><strong>—</strong><em>Hz</em>
+        </button>
+      </div>
+      <div class="coverage"><span id="coverage">准备采集</span><span id="quality"></span></div>
+    </section>
+    <section class="card panel plot">
+      <div class="panelTitle">
+        <h2><i data-i="chart"></i>同步趋势</h2>
+        <div class="actions">
+          <select id="group" aria-label="图表指标"><option value="experiment">实验概率</option><option value="mix">综合变化</option><option value="channels" selected>四路信号</option><option value="local">面部动作</option><option value="gaze">虹膜偏移</option><option value="face">眼睑与唇部</option><option value="head">头部角度</option><option value="body">肩臂位移</option><option value="pitch">音高 Hz</option><option value="tone">语调走向</option><option value="volume">响度 dBFS</option></select>
+          <select id="window" aria-label="时间范围"><option value="15">15 秒</option><option value="30" selected>30 秒</option><option value="60">60 秒</option><option value="all">全程</option></select>
+        </div>
+      </div>
+      <div id="legend"></div>
+      <div id="plotArea"><canvas id="graph" aria-label="动作趋势折线图"></canvas><div id="tooltip" hidden></div></div>
+    </section>
+    <section class="card panel log">
+      <div class="panelTitle">
+        <h2><i data-i="list"></i>事件记录<span id="count">0</span></h2>
+        <div class="actions">
+          <select id="filter" aria-label="记录类型"><option value="all">全部</option><option value="motion">自动</option><option value="mark">标记</option></select>
+          <button id="mark" class="small" title="添加问题或时间标记 (B)" disabled><i data-i="flag"></i>标记</button>
+        </div>
+      </div>
+      <div id="events"></div>
+    </section>
+  </div>
+  <footer><span><i data-i="info"></i>默认在本机计算。请先征得同意，勿用模型输出评判个人可信度。</span><button class="plain" id="credit">示例素材与模型说明</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="panelTitle"><h2 id="dialogTitle"></h2><button class="plain icon" id="close" aria-label="关闭"><i data-i="close"></i></button></div>
+  <div id="inside"></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<template id="guide"><div class="guide">
+  <h3>输入与声音</h3>
+  <p>导入视频或拖入浏览器能解码的视频文件。视频默认静音，点击扬声器可试听。浏览器限制自动播放时，点击“启用声音分析”。内置示例配有独立的合成测试音，不能与画面中的人物对应。</p>
+  <p>人与镜头距离较远时，点画面右上方的“取景”。选择“上半身”后移动方框，或在原画面上拖出范围，尽量留出头部和双臂的活动空间。只处理框内画面，声音仍取自完整音轨。改变取景会保留手动标记，从头重新分析并停用外部接口。</p>
+  <p>“窗口视频”只采集你选择的窗口或标签页。需要声音时请选择带音频的标签页并勾选共享音频。“摄像头 + 麦克风”同时请求两项权限。“仅摄像头”不打开麦克风。点击视频下方的麦克风按钮可随时切换，关闭摄像头也会关闭麦克风。请让分析页面保持可见。</p>
+  <h3>新旧模型与可选接口</h3>
+  <p>点“模型接口”可以同时查看旧模型和候选模型的读数。直接打开本文件即可离线运行。仅通过配套启动器并手动启用接口后，才会把选定输入源的数值特征交给指定服务。切换视频来源即停用，页面不发送视频、录音、文件名和备注。</p>
+  <h3>采样与校准</h3>
+  <p>让同一个人自然面向固定镜头约 3.5 秒，尽可能露出双肩和手臂。声音参考值来自最初 28 个能测到基频的时间点。换人或移动镜头后请重新校准。出现多张脸时暂停人物读数。本工具不能判断谁在说话，请避免重叠语音、背景音乐和配音。</p>
+  <h3>如何看读数</h3>
+  <p>面部跟踪 11 项局部动作系数，显示相对参考状态变化最大的一项。只有连续采样足够密集时，才记录短暂上升并在半秒内回落的动作。它无法确认心理学意义上的微表情。测不到的项目留空。</p>
+  <p>眼动按双眼虹膜在眼内的位置相对参考值的偏移计算，单位为眼宽的百分比。它无法确定注视对象。眨眼计数取最近 30 秒。头部使用偏航、俯仰和侧倾的相对角度。肩膀和肘腕以肩宽为参照，手臂未入镜时不计。</p>
+  <p>声音估计约 68 至 410 Hz 的周期信号基频，响度显示短时 RMS 相对数字满刻度的 dBFS 值。语调依据基频相对参考和前一小段的半音变化。无声或音高不清时不推算基频。低声间隔不等于犹豫。</p>
+  <h3>回看和导出</h3>
+  <p>选择“实验概率”查看已计算的模型输出。输入模型改变时曲线会断开，悬停可查看使用的信号。点击概率区或右上角“模型验证”查看训练来源、各档预测和实际标签比例。综合分是可测通道变化幅度的均方根，至少两路可用时才显示，不能当作概率。</p>
+  <p>点任意一行指标切换曲线。点击曲线、事件定位到相应画面。仅分析播放过的时段，回放更新已有采样。B 记录时间点和备注，空格播放或暂停，方向键快进或后退 5 秒，M 切换声音，F 全屏。</p>
+  <p>实时摄像头和窗口模式只保留读数，不能回放原视频。切换来源或刷新前请导出 HTML 报告、CSV 或 JSON。导出文件包含时间、文件名、测量结果和备注，妥善保管。</p>
+</div></template>
+<template id="research"><div class="guide">
+  <div class="callout">百分比只对应受控实验中的“虚假陈述”标签。日常中文对话未经验证，无法据此判断某个人是否说谎。</div>
+  <p>印尼语实验共 196 人、1,568 段陈述，真假各半。下表按实际可用信号分别验证，切换列表只影响此处展示。</p>
+  <label class="modelSelect" hidden>查看模型<select id="modelPicker" aria-label="查看不同输入的验证结果"></select></label>
+  <div id="resultsTable"></div>
+  <h3>如何理解验证结果</h3>
+  <p>以 50% 为界，误报指真实陈述被判为虚假，漏报则相反。AUC 越接近 0.5，区分能力越接近随机。预测均方误差描述概率与实验标签的距离。</p>
+  <p>使用 Rahayu 等的公开衍生特征，按人分五组，验证者没有参与本轮拟合与校准。换题测试还排除了相同题号。视觉窗口需通过质量检查，因而参与验证的片段数会有所不同。</p>
+  <h3>自动选择输入信号</h3>
+  <p id="scopeInfo"></p><p>声音特征取自语音频谱随时间的变化，实时降噪近似原研究流程。综合变化分、音高读数与短暂表情事件标记仅供观察。请确保声音与画面来自同一个人。</p>
+  <p>每约半秒更新一次，使用最近最多 8 秒的特征。实验中的声音统计来自整段录音，不能等同于网页实时窗口。普通摄像头、不同录制环境及其他语言上的表现仍未知。</p>
+  <p>对照了逻辑回归、分支神经网络、含动作时序卷积的网络及其组合。每组信号独立选择。新版必须提高换人的准确率，换人换题的准确率不能下降，且两项测试的概率误差都不能增加。内层留出预测用于校准。部署方案在这批内部结果上选定，真实场景表现可能更差。</p>
+  <details><summary>未采纳的对照与适用范围</summary><p>另核对了 Alzahrani 等的 HRI 游戏实验数据。表中没有可用于按人划分的编号。按相同特征去重、排除标签冲突并按连续行分块后，面部与声音模型没有稳定超过简单基线，未投入本页面预测。</p><p>实验中的标签比例、题目、说话环境和采集设备都会影响预测。相邻窗口大量重叠，不能当作多条独立证据。请勿据此作人事、执法或其他影响他人权益的决定。</p></details>
+  <p><a href="https://zenodo.org/records/17421590" rel="noreferrer" target="_blank">原始特征 ↗</a>　<a href="https://zenodo.org/records/24387696" rel="noreferrer" target="_blank">分组信息 ↗</a>　<a href="https://zenodo.org/records/21490096" rel="noreferrer" target="_blank">HRI 对照 ↗</a>　<a href="https://doi.org/10.1146/annurev-psych-010418-103135" rel="noreferrer" target="_blank">研究综述 ↗</a></p>
+</div></template>
+<template id="credits"><div class="guide">
+  <h3>示例素材</h3>
+  <p><a href="https://github.com/intel-iot-devkit/sample-videos/blob/master/head-pose-face-detection-female.mp4" target="_blank" rel="noreferrer">Intel IoT DevKit · head-pose-face-detection-female.mp4</a>，采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>。截取原片第 25 至 76 秒，裁切并转码，配上 CueLens 生成的测试音（无语义）。用于展示头部动作追踪，画面中的人未接受任何真实性评估。</p>
+  <h3>模型训练与对照</h3>
+  <p>Rahayu, Fatichah, Yuniarti, Probowati &amp; Kusnanti，<a href="https://zenodo.org/records/17421590" target="_blank" rel="noreferrer">印尼语多模态陈述特征</a>与<a href="https://zenodo.org/records/24387696" target="_blank" rel="noreferrer">分组表</a>。Alzahrani, Ahmad &amp; Gittins，<a href="https://zenodo.org/records/21490096" target="_blank" rel="noreferrer">HRI dataset</a>。均为 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>，本工具筛选并转换特征、训练和验证分类器，仅附汇总参数与指标。原作者未对本工具作保证。</p>
+  <h3>本地模型与运行库</h3>
+  <p>Google MediaPipe Tasks Vision 0.10.32 · <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker" target="_blank" rel="noreferrer">Face Landmarker</a> 与 <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker" target="_blank" rel="noreferrer">Pose Landmarker Lite</a>（float16 v1）。本机运行库和预测参数已内置。访问外部链接或启用远程模型时需要网络。</p>
+  <details><summary>软件许可与第三方声明</summary><pre><!--LICENSE--></pre></details>
+</div></template>
+<!--ASSETS-->
+<!--APP-->
+</body>
+</html>

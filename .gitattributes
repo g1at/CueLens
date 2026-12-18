@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.task binary
+*.wav binary
+*.pcm binary
+*.mjpeg binary
+*.mp4 binary
+*.webm binary
+*.png binary
+docs/figures/*.svg linguist-generated=true
+models.json linguist-generated=true
+research/*.json linguist-generated=true

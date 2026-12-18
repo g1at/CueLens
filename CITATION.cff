@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite CueLens and the source datasets when using the experimental results."
+type: software
+title: "CueLens: Local multimodal signal analysis and controlled-statement classification"
+authors:
+  - name: "g1at"
+    website: "https://github.com/g1at"
+version: "1.0.0"
+date-released: 2026-12-18
+repository-code: "https://github.com/g1at/CueLens"
+license: MIT
+keywords:
+  - multimodal learning
+  - behavioral signal processing
+  - calibration
+  - participant-disjoint validation
